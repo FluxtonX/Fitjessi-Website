@@ -97,7 +97,8 @@ function App() {
   const [checkoutPlan, setCheckoutPlan] = useState(null);
 
   const planDetails = {
-    'monthly': { label: 'MONTHLY', price: '$29.99', per: '/MONTH', small: 'USD', detail: '$29.99 usd\nbilled monthly' },
+    'weekly': { label: 'WEEKLY', price: '$9.99', per: '/WEEK', small: 'USD', detail: '$9.99 usd\nbilled weekly' },
+    'monthly': { label: 'MONTHLY', price: '$20.00', per: '/MONTH', small: 'USD', detail: '$20.00 usd\nbilled monthly' },
     'semi-annually': { label: 'SEMI-ANNUALLY', price: '$16.67', per: '/MONTH', small: 'USD', detail: <><s style={{color:'#a08b8c'}}>$179.94 usd</s> $99.99 usd<br/>billed semi-annually</>, badge: 'MOST POPULAR', badgeHighlight: '45% OFF' },
     'annually': { label: 'ANNUALLY', price: '$12.50', per: '/MONTH', small: 'USD', detail: <><s style={{color:'#a08b8c'}}>$359.88 usd</s> $149.99 usd<br/>billed annually</>, badge: 'BEST VALUE', badgeHighlight: '58% OFF' },
     'lifetime': { label: 'LIFETIME', price: '$299.99', per: 'USD', small: '', detail: '$299.99 usd\nbilled once' }
@@ -113,18 +114,34 @@ function App() {
 
   const renderPricingCards = () => (
     <div className="pricing-cards">
+      <label className={`pricing-card ${selectedPlan === 'weekly' ? 'selected' : ''}`} htmlFor="plan-weekly">
+        <input type="radio" id="plan-weekly" name="plan" value="weekly" checked={selectedPlan === 'weekly'} onChange={() => { setSelectedPlan('weekly'); if (isLoggedIn) setCheckoutPlan('weekly'); }} />
+        <div className="pricing-card-inner">
+          <div className="pricing-left">
+            <span className="pricing-label">WEEKLY</span>
+            <div className="pricing-amount">
+              <span className="price">$9.99</span>
+              <span className="per">/WEEK<br /><small>USD</small></span>
+            </div>
+          </div>
+          <div className="pricing-right">
+            <span className="pricing-detail">$9.99 usd<br />billed weekly</span>
+          </div>
+        </div>
+      </label>
+
       <label className={`pricing-card ${selectedPlan === 'monthly' ? 'selected' : ''}`} htmlFor="plan-monthly">
         <input type="radio" id="plan-monthly" name="plan" value="monthly" checked={selectedPlan === 'monthly'} onChange={() => { setSelectedPlan('monthly'); if (isLoggedIn) setCheckoutPlan('monthly'); }} />
         <div className="pricing-card-inner">
           <div className="pricing-left">
             <span className="pricing-label">MONTHLY</span>
             <div className="pricing-amount">
-              <span className="price">$29.99</span>
+              <span className="price">$20.00</span>
               <span className="per">/MONTH<br /><small>USD</small></span>
             </div>
           </div>
           <div className="pricing-right">
-            <span className="pricing-detail">$29.99 usd<br />billed monthly</span>
+            <span className="pricing-detail">$20.00 usd<br />billed monthly</span>
           </div>
         </div>
       </label>
